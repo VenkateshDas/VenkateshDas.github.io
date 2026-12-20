@@ -159,6 +159,37 @@ function ProjectSchematic({ id }: { id: string }) {
     );
   }
 
+  if (id === 'sparkbox') {
+    return (
+      <svg
+        className="project-card__svg"
+        viewBox="0 0 320 200"
+        fill="none"
+        role="img"
+        aria-label="Sparkbox: a capture on the phone becomes linked notes in an Obsidian vault"
+      >
+        {['Link', 'Voice', 'PDF'].map((label, i) => (
+          <g key={label}>
+            <rect x="24" y={38 + i * 46} width="70" height="32" rx="6" fill="#FFFFFF" stroke="#CDC8BC" />
+            <text x="59" y={58 + i * 46} textAnchor="middle" fill="#171717" fontFamily="JetBrains Mono, monospace" fontSize="9">
+              {label}
+            </text>
+            <path d={`M 94 ${54 + i * 46} L 148 100`} stroke="#0F4C5C" strokeWidth="1.15" />
+          </g>
+        ))}
+        <circle cx="160" cy="100" r="13" fill="#0F4C5C" />
+        <path d="M 173 100 L 200 100" stroke="#0F4C5C" strokeWidth="1.15" />
+        <rect x="200" y="48" width="96" height="104" rx="6" fill="#0E343F" />
+        <text x="248" y="72" textAnchor="middle" fill="#7ED0E0" fontFamily="JetBrains Mono, monospace" fontSize="8">
+          VAULT
+        </text>
+        {[86, 100, 114, 128].map((y) => (
+          <rect key={y} x="214" y={y} width="68" height="5" rx="2" fill="rgba(250,249,246,0.6)" />
+        ))}
+      </svg>
+    );
+  }
+
   return (
     <svg
       className="project-card__svg"

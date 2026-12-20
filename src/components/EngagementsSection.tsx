@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { profile } from '../data/profile';
 
 const subject = encodeURIComponent('Project enquiry');
@@ -56,15 +56,6 @@ export function EngagementsSection() {
               <a href={`mailto:${profile.email}?subject=${subject}`} className="btn btn--primary">
                 <Mail size={15} aria-hidden="true" />
                 Email me
-              </a>
-              <a
-                href={profile.links.topmate}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn--secondary"
-              >
-                Book a 30-min call
-                <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </div>
           </div>

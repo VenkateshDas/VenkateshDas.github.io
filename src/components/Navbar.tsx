@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileText } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { profile } from '../data/profile';
 
 export type ViewMode = 'portfolio' | 'resume';
@@ -93,14 +93,8 @@ export function Navbar({ mode, activeSection, scrollProgress, onModeChange }: Na
             </button>
           </div>
 
-          <a
-            href={profile.links.topmate}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="site-nav__cta"
-          >
-            Book a Call
-            <ArrowUpRight size={14} aria-hidden="true" />
+          <a href={`mailto:${profile.email}`} className="site-nav__cta">
+            Get in touch
           </a>
         </div>
       </div>

@@ -15,21 +15,6 @@ export interface ValueProp {
   description: string;
 }
 
-export interface JourneyMilestone {
-  id: string;
-  period: string;
-  chapter: string;
-  badge: string;
-  role: string;
-  organization: string;
-  organizationUrl?: string;
-  location: string;
-  reflection: string;
-  summary: string;
-  tags: string[];
-  isCurrent?: boolean;
-}
-
 export interface MonographBreakdownItem {
   label: string;
   text: string;
@@ -71,11 +56,6 @@ export interface WritingItem {
   url: string;
   summary: string;
   topic: string;
-}
-
-export interface PassionItem {
-  title: string;
-  description: string;
 }
 
 export interface EducationItem {
@@ -140,18 +120,14 @@ export interface Profile {
   links: {
     linkedin: string;
     github: string;
-    substack: string;
-    topmate: string;
   };
   resumeSummary: string;
   coordinates: DossierCoordinate[];
   valueProps: ValueProp[];
-  careerJourney: JourneyMilestone[];
   impactMetrics: ImpactMetric[];
   experience: ExperienceItem[];
   projects: ProjectItem[];
   writing: WritingItem[];
-  passions: PassionItem[];
   education: EducationItem[];
   skills: SkillGroup[];
   languages: LanguageItem[];
@@ -188,49 +164,28 @@ export const profile: Profile = {
   links: {
     linkedin: 'https://www.linkedin.com/in/venkatesh-murugadas/',
     github: 'https://github.com/VenkateshDas',
-    substack: 'https://venkateshdas.substack.com',
-    topmate: 'https://topmate.io/venkatesh_murugadas/',
   },
   resumeSummary:
     'AI & Forward Deployed Engineer with 5+ years of production experience shipping 0-to-1 enterprise LLM applications, multi-tenant AI agent platforms (MCP, Temporal, OAuth 2.1, LightRAG), fine-tuning workflows, and NLP pipelines across Azure, GCP, and Kubernetes. Combines embedded customer delivery with applied research, inference optimization (98% OCR cost cut, 85% CPU latency cut), and Responsible AI.',
 
   engagements: [
     {
-      title: 'AI readiness & roadmap',
+      title: 'Forward Deployed AI delivery',
       description:
-        'A sober review of where AI fits your department or company: data you hold, processes worth automating, risks, budget and sequencing.',
-      outcome: 'A prioritised, costed roadmap your leadership can approve.',
-    },
-    {
-      title: 'Forward Deployed AI & workflow automation',
-      description:
-        'Embedded 0-to-1 delivery for document-heavy operations (supplier validation, invoices, applications, case files, legal text) — the same Forward Deployed Engineer model I run in production at Hypatos, where LLM OCR cut document processing costs by 98%.',
-      outcome:
-        'A live, evaluated pilot shipped with your team and measured against current manual cost and speed.',
+        'Embedded 0-to-1 delivery for document-heavy work (supplier validation, invoices, applications, case files, legal text), the way I work in production at Hypatos.',
+      outcome: 'A live, evaluated pilot measured against your current cost and speed.',
     },
     {
       title: 'Responsible AI audit',
       description:
-        'Independent testing of models and datasets for hidden bias, shortcuts and failure modes, with explanations a non-technical reviewer can follow. Built on my legal-NLP thesis research.',
+        'Testing models and datasets for hidden bias, shortcuts and failure modes, with explanations a non-technical reviewer can follow. Built on my legal-NLP thesis research.',
       outcome: 'An audit report with findings, risks and fixes.',
     },
     {
-      title: 'Tamil & multilingual language AI',
+      title: 'Advisory & training',
       description:
-        'Scoping and evaluating language technology for Tamil-speaking citizens: chat, search, summarisation and translation. I am a native Tamil speaker (C2) trained in NLP.',
-      outcome: 'A feasibility and evaluation plan for Tamil-language services.',
-    },
-    {
-      title: 'Training & capacity building',
-      description:
-        'Practical workshops for officers and engineering teams on LLMs, agents and safe AI use. Drawn from my university teaching and mentoring.',
-      outcome: 'A team that can specify, buy and supervise AI work.',
-    },
-    {
-      title: 'Technical advisory & vendor review',
-      description:
-        'Independent second opinion on AI proposals, tenders and architectures before you commit budget.',
-      outcome: 'A written review with clear go / no-go reasoning.',
+        'A second opinion on where AI fits, on proposals and architectures before you commit budget, and practical workshops on LLMs and agents.',
+      outcome: 'A clear go / no-go view and a team able to act on it.',
     },
   ],
 
@@ -255,7 +210,7 @@ export const profile: Profile = {
   coordinates: [
     { term: 'Location', value: 'Berlin & Magdeburg, Germany' },
     { term: 'Experience', value: '5+ yrs Production AI & FDE' },
-    { term: 'Open to', value: 'AI / FDE roles · Government · Advisory' },
+    { term: 'Open to', value: 'Collaborations · Advisory · Research' },
   ],
 
   valueProps: [
@@ -278,93 +233,6 @@ export const profile: Profile = {
       title: 'Forward Deployed Ownership',
       description:
         'Embedded 0-to-1 delivery directly with enterprise and public-sector teams — iterating on live operational feedback and productizing field wins into durable platforms.',
-    },
-  ],
-
-  careerJourney: [
-    {
-      id: 'anna-university',
-      period: '2013 – 2017',
-      chapter: 'Foundations',
-      badge: 'Chennai → Engineering Core',
-      role: 'B.E. Electrical & Electronics Engineering',
-      organization: 'Anna University',
-      location: 'Chennai, India',
-      reflection: 'Building analytical and systems engineering fundamentals.',
-      summary:
-        'Completed my undergraduate engineering degree, building the quantitative and problem-solving base that later led me toward machine learning.',
-      tags: ['Systems Thinking', 'Mathematics', 'Engineering Foundations'],
-    },
-    {
-      id: 'ovgu-foundations',
-      period: '2018 – 2021',
-      chapter: 'The Leap to Germany & Research',
-      badge: 'OVGU Magdeburg · Open Source & Teaching',
-      role: 'M.Sc. Digital Engineering · Teaching & Research Assistant',
-      organization: 'Otto-von-Guericke University Magdeburg',
-      location: 'Magdeburg, Germany',
-      reflection:
-        'Moving abroad to specialize in AI, teach students, and ship open-source research tools.',
-      summary:
-        'Assisted lectures in Human-Centred AI (NLP, Big Data, Time Series) under Prof. De Luca; built an RDF/SPARQL graph database and web UI for the open-source Open Energy Platform.',
-      tags: ['NLP', 'Human-Centred AI', 'SPARQL / RDF', 'Teaching'],
-    },
-    {
-      id: 'insaas',
-      period: 'Apr – Dec 2021',
-      chapter: 'Research Meets Production',
-      badge: '96% faster · 85% lower latency',
-      role: 'Data Scientist (Working Student)',
-      organization: 'Insaas.ai',
-      location: 'Munich, Germany · Remote',
-      reflection: 'Learning how to make deep learning fast enough for real businesses.',
-      summary:
-        'Built a Transformer/LSTM Aspect-Based Sentiment Analysis pipeline that cut analysis time by 96%, reduced CPU inference latency by 85% via ONNX & quantization, and doubled (2x) data annotation efficiency.',
-      tags: ['PyTorch', 'ONNX & Quantization', 'GCP', 'BigQuery'],
-    },
-    {
-      id: 'twain',
-      period: 'Dec 2021 – Jul 2023',
-      chapter: 'Building 0→1 as First Employee',
-      badge: 'First Employee · >95% LLM acceptance',
-      role: 'Data Scientist (First Employee)',
-      organization: 'Twain Technology UG',
-      organizationUrl: 'https://www.twain.ai/',
-      location: 'Berlin, Germany · Hybrid',
-      reflection:
-        'Stepping into full ownership — turning early prototypes into a production LLM product.',
-      summary:
-        "Joined as Twain's first employee; shipped Azure LLM and pattern-detection pipelines (GPT-4, BART) reaching >95% acceptance, curated >90%-accuracy proprietary datasets in AzureML, and built production MLOps.",
-      tags: ['GPT-4 / BART', 'AzureML', 'Prompt Engineering', 'MLOps'],
-    },
-    {
-      id: 'thesis',
-      period: 'Jul – Dec 2023',
-      chapter: 'Deepening Rigor & Mentorship',
-      badge: 'M.Sc. 1.9 (German scale) · 15–20% drop uncovered',
-      role: "Master's Thesis in Legal AI",
-      organization: 'Otto-von-Guericke University Magdeburg',
-      location: 'Magdeburg, Germany',
-      reflection: 'Questioning why models fail — and mentoring fellow students along the way.',
-      summary:
-        'Uncovered hidden language artifacts causing 15–20% drops on COLIEE legal entailment, built data-augmentation mitigations and explainability tools, graduated with 1.9 (German scale), and mentored peers.',
-      tags: ['Legal NLP', 'Bias Mitigation', 'Explainability', 'Mentorship'],
-    },
-    {
-      id: 'hypatos',
-      period: 'Apr 2024 – Present',
-      chapter: 'Forward Deployed AI & Agent Platforms',
-      badge: 'FDE & Platform · 98% OCR cost cut',
-      role: 'AI Engineer (Forward Deployed & Platform)',
-      organization: 'Hypatos',
-      organizationUrl: 'https://www.hypatos.ai/',
-      location: 'Berlin, Germany · Hybrid',
-      reflection:
-        'Embedding directly with enterprise teams to ship 0-to-1 AI products — then hardening them into multi-tenant platforms.',
-      summary:
-        'Led the LLM OCR migration cutting document OCR costs by 98%, embedded as Forward Deployed Engineer to ship Hypatos Validate 0-to-1 (cutting manual vendor review by 80%), and architected OAuth 2.1 multi-tenant security, 5x faster enterprise Connectors, and LLM cost optimization in Composer.',
-      tags: ['Forward Deployed AI', 'LLM OCR', 'AI Agents & MCP', 'Temporal', 'OAuth 2.1', 'Multi-Tenancy'],
-      isCurrent: true,
     },
   ],
 
@@ -405,16 +273,12 @@ export const profile: Profile = {
       period: 'Apr 2024 – Present',
       location: 'Berlin, Germany · Hybrid',
       summary:
-        'Forward Deployed & AI Platform Engineer shipping 0-to-1 enterprise finance products (Hypatos Validate), multi-tenant agent infrastructure (Composer), and LLM cost breakthroughs across EU, US, and China production clusters.',
+        'Shipping enterprise finance AI products and multi-tenant agent infrastructure, from customer problem to production.',
       highlights: [
-        'Led the benchmark study and production migration from Google OCR to LLM-based OCR with hallucination-retry guardrails, cutting document OCR costs by 98% and making high-volume agentic finance workflows economically viable at enterprise scale.',
-        // TODO (Venkatesh): replace draft metrics (under 8 weeks, 50,000+ vendor records, 80%) with exact Validate figures
-        'Embedded directly with enterprise finance teams as Forward Deployed Engineer to architect and ship Hypatos Validate from 0 to production in under 8 weeks (FastAPI, Temporal, PostgreSQL, React, Agno) — automating VAT, IBAN, LLM + web-search supplier verification, duplicate detection, and human-in-the-loop audit evidence across 50,000+ vendor records, cutting manual master-data review effort by 80% across EU and US data-residency clusters.',
-        'Hardened the Composer MCP platform into an OAuth 2.1 protected resource server with strict cross-tenant isolation, eliminating identity-spoofing risk and unblocking enterprise security sign-offs for regulated European finance deployments.',
-        // TODO (Venkatesh): replace draft metric (weeks to days / 5x faster) with exact onboarding figure
-        "Architected Composer's unified Connectors platform, shared @hypatos/control-hub-ui shell, and production MCP integrations (per-user Microsoft OAuth SharePoint, Account Coding, and automated SharePoint-to-LightRAG Knowledge Base sync) — cutting enterprise integration onboarding from weeks to days (5x faster deployment) while keeping company knowledge continuously synchronized.",
-        // TODO (Venkatesh): replace draft metrics (40% spend cut, >92% completion) with exact optimizer figures
-        'Authored the Agent Optimization Framework and built a trace-verified workflow optimizer and Goal Mode verifier in Composer — reducing production LLM inference spend by 40% while raising autonomous multi-step workflow completion reliability past 92%.',
+        'Cut document OCR costs by 98% by benchmarking and leading the migration from Google OCR to LLM-based OCR, with retry guardrails against hallucinations.',
+        'Shipped Hypatos Validate from zero to production in under 8 weeks as Forward Deployed Engineer: vendor verification (VAT, IBAN, web search, duplicate detection) with human review across 50,000+ records, cutting manual review effort by 80%.',
+        'Hardened the Composer agent platform for regulated European finance with OAuth 2.1 and strict tenant isolation, and built its Connectors and MCP integrations, taking integration onboarding from weeks to days (5x faster).',
+        'Authored the Agent Optimization Framework in Composer, reducing LLM inference spend by 40% and raising multi-step workflow completion past 92%.',
       ],
       tags: ['Forward Deployed AI', 'LLMs & AI Agents', 'LLM OCR', 'MCP / FastMCP', 'Temporal', 'OAuth 2.1', 'LightRAG', 'Agno', 'FastAPI', 'React / TypeScript', 'PostgreSQL', 'Kubernetes'],
     },
@@ -428,7 +292,7 @@ export const profile: Profile = {
       location: 'Berlin, Germany · Hybrid',
       highlights: [
         'Engineered and deployed pattern detection and Large Language Model (LLM) pipelines in Azure using Transformer-based models (GPT-4, BART), delivering over a 95% acceptance rate.',
-        'Applied production prompt engineering for GPT-based models achieving an 85%–90% human acceptance rate.',
+        'Applied production prompt engineering to GPT-based models.',
         'Constructed high-quality proprietary training datasets from user data in AzureML and Azure Data Lake with over 90% accuracy, focused on data quality and cost savings.',
         'Developed robust testing and MLOps pipelines following software engineering best practices for scalable production integration.',
       ],
@@ -505,7 +369,7 @@ export const profile: Profile = {
       repoUrl: 'https://github.com/VenkateshDas/multimodal_agentic_rag',
       repoLabel: 'VenkateshDas/multimodal_agentic_rag',
       plainSummary:
-        'Answers questions across complex PDFs with verified page citations and real extracted figure grounding using Docling, Agno, and pgvector.',
+        'Checks every quoted citation against the retrieved text before showing an answer, and returns the real figures from complex PDFs.',
       bullets: [
         'Built an end-to-end multimodal agentic RAG pipeline over PDFs with Docling layout parsing, pgvector hybrid retrieval, Agno agents, verified citations, and real figure grounding.',
       ],
@@ -539,17 +403,23 @@ export const profile: Profile = {
       ],
       tags: ['SwiftUI', 'macOS', 'CI/CD', '22 Releases'],
     },
+    {
+      id: 'sparkbox',
+      title: 'Sparkbox — Android Knowledge Capture',
+      subtitle: 'Native Product Engineering',
+      period: '2026',
+      repoUrl: 'https://github.com/VenkateshDas/sparkbox',
+      repoLabel: 'VenkateshDas/sparkbox',
+      plainSummary:
+        'Captures links, voice notes and files on the phone and turns them into a linked Obsidian knowledge base with recall cards.',
+      bullets: [
+        'Built a native Android app that captures links, voice notes and files offline and uses LLMs to turn them into a linked Obsidian knowledge base with recall cards.',
+      ],
+      tags: ['Android', 'Kotlin', 'LLMs', 'Obsidian'],
+    },
   ],
 
   writing: [
-    {
-      title: 'Dissecting Llama 4',
-      platform: 'Substack',
-      url: 'https://venkateshdas.substack.com/p/dissecting-llama-4',
-      topic: 'Architecture',
-      summary:
-        'A technical walkthrough of the Llama 4 109B Mixture-of-Experts architecture, design trade-offs, and practical implications for applied AI engineers.',
-    },
     {
       title: 'The Harness Is the Product',
       platform: 'Digital Garden',
@@ -565,24 +435,6 @@ export const profile: Profile = {
       topic: 'Systems Thinking',
       summary:
         'Framing the real operational gap before jumping to tools — a field guide for Forward Deployed AI and technical discovery.',
-    },
-  ],
-
-  passions: [
-    {
-      title: 'Responsible & Robust AI',
-      description:
-        'Auditing datasets for hidden shortcuts and bias, evaluating models beyond headline accuracy, and making Transformer predictions interpretable in high-trust domains like finance and law.',
-    },
-    {
-      title: 'Applied GenAI & Advisory',
-      description:
-        'Partnering with startups and SMEs to evaluate AI readiness, scope pragmatic LLM and agent workflows, and optimize inference cost and latency for production.',
-    },
-    {
-      title: 'Mentorship & Technical Writing',
-      description:
-        'Teaching Human-Centred AI, mentoring university thesis students, and turning dense model papers into clear, engineer-friendly essays on Substack.',
     },
   ],
 
@@ -620,7 +472,6 @@ export const profile: Profile = {
         'Model Explainability',
         'Dataset Curation & Bias Mitigation',
         'PyTorch',
-        'TensorFlow / Keras',
         'HuggingFace',
         'SpaCy',
         'scikit-learn',
@@ -632,7 +483,6 @@ export const profile: Profile = {
         'Python',
         'TypeScript / React',
         'SQL',
-        'R',
         'FastAPI',
         'Temporal Workflows',
         'OAuth 2.1 & Multi-Tenant Security',
@@ -642,9 +492,6 @@ export const profile: Profile = {
         'Helm / CI-CD',
         'ONNX & Quantization',
         'MLOps & Testing',
-        'Git',
-        'Linux',
-        'HTML / CSS / JavaScript',
         'RDF / SPARQL',
       ],
     },
@@ -659,11 +506,7 @@ export const profile: Profile = {
         'BigQuery',
         'ClickHouse',
         'ETL & Data Pipelines',
-        'Statistics & Data Analysis',
-        'Power BI',
         'Applied Research & R&D',
-        'Agile Delivery',
-        'Cross-functional Collaboration',
       ],
     },
   ],

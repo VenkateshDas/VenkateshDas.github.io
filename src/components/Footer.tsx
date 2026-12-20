@@ -20,12 +20,6 @@ export function Footer({ onOpenResume }: FooterProps) {
           <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
-          <a href={profile.links.substack} target="_blank" rel="noopener noreferrer">
-            Substack
-          </a>
-          <a href={profile.links.topmate} target="_blank" rel="noopener noreferrer">
-            Topmate
-          </a>
           <button type="button" onClick={onOpenResume}>
             ATS Resume (PDF)
           </button>

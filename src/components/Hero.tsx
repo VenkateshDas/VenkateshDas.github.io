@@ -24,14 +24,14 @@ export function Hero({ onOpenResume }: HeroProps) {
       <div className="band-inner hero-grid">
         <div className="hero-primary">
           <p className="hero__eyebrow reveal-hero-1">
-            LLMs · Forward Deployed AI · Public sector &amp; enterprise
+            LLMs · AI agents · Forward Deployed Engineering
           </p>
           <h1 className="hero__title reveal-hero-1">
             From AI pilot to production, <em>without the guesswork.</em>
           </h1>
 
           <p className="hero__lead reveal-hero-2">
-            I’m Venkatesh Murugadas. I embed with enterprise and public-sector teams as a Forward
+            I’m Venkatesh Murugadas. I embed with enterprise teams as a Forward
             Deployed AI Engineer — shipping production LLM and agent systems, cutting AI operating
             costs, and auditing models where trust matters.
           </p>
@@ -119,15 +119,6 @@ export function Hero({ onOpenResume }: HeroProps) {
                 className="text-link"
               >
                 GitHub
-                <ArrowUpRight size={13} aria-hidden="true" />
-              </a>
-              <a
-                href={profile.links.substack}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                Substack
                 <ArrowUpRight size={13} aria-hidden="true" />
               </a>
             </div>

@@ -3,7 +3,6 @@ import { Navbar, type ViewMode } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ExperienceSection } from './components/ExperienceSection';
 import { EngagementsSection } from './components/EngagementsSection';
-import { CareerTimelineSection } from './components/CareerTimelineSection';
 import { ResearchProjectsSection } from './components/ResearchProjectsSection';
 import { WritingPassionsSection } from './components/WritingPassionsSection';
 import { BackgroundSection } from './components/BackgroundSection';
@@ -52,7 +51,7 @@ export default function App() {
   useEffect(() => {
     if (mode !== 'portfolio') return;
 
-    const sectionIds = ['experience', 'research', 'engage', 'journey', 'writing', 'background'];
+    const sectionIds = ['experience', 'research', 'engage', 'writing', 'background'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -105,7 +104,6 @@ export default function App() {
             <ExperienceSection />
             <ResearchProjectsSection />
             <EngagementsSection />
-            <CareerTimelineSection />
             <WritingPassionsSection />
             <BackgroundSection />
           </main>

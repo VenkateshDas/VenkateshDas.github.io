@@ -494,165 +494,8 @@
 }
 
 /* ===========================
-   Inspirational Career Growth Timeline
+   Section bands
    =========================== */
-
-.timeline-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px 20px;
-  margin-bottom: 32px;
-}
-
-.timeline-bar__lead {
-  font-size: 0.9rem;
-  color: var(--ink-secondary);
-  max-width: 44ch;
-}
-
-.timeline-spine {
-  position: relative;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  padding-left: 28px;
-}
-
-.timeline-spine::before {
-  content: '';
-  position: absolute;
-  left: 5px;
-  top: 10px;
-  bottom: 10px;
-  width: 1px;
-  background: var(--border-strong);
-}
-
-.timeline-item {
-  position: relative;
-}
-
-.timeline-node {
-  position: absolute;
-  left: -28px;
-  top: 14px;
-  width: 11px;
-  height: 11px;
-  border-radius: 999px;
-  background: var(--bg-canvas);
-  border: 2px solid var(--accent);
-}
-
-.timeline-node--current {
-  background: var(--bg-monograph);
-  border: 2px solid var(--bg-monograph);
-  box-shadow: 0 0 0 4px var(--accent-soft);
-}
-
-.timeline-card {
-  padding: 6px 0 22px;
-  border-bottom: 1px solid var(--border);
-}
-
-.timeline-item:last-child .timeline-card {
-  border-bottom: 0;
-  padding-bottom: 4px;
-}
-
-.timeline-item--current .timeline-card {
-  background: var(--bg-subtle);
-  border: 1px solid var(--accent-border);
-  border-radius: 10px;
-  padding: 20px 22px;
-}
-
-.timeline-card__top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px 14px;
-  margin-bottom: 8px;
-}
-
-.timeline-badge {
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 2px 10px;
-}
-
-.timeline-badge--current {
-  color: var(--ink-on-dark);
-  background: var(--bg-monograph);
-  border-color: var(--bg-monograph);
-}
-
-.timeline-card__heading {
-  margin-bottom: 8px;
-}
-
-.timeline-card__chapter {
-  font-family: var(--font-serif);
-  font-size: 1.24rem;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  color: var(--ink-primary);
-  line-height: 1.25;
-  margin-bottom: 3px;
-}
-
-.timeline-card__role {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 3px 7px;
-  font-size: 0.88rem;
-  color: var(--ink-secondary);
-}
-
-.timeline-card__role a {
-  text-decoration: none;
-  border-bottom: 1px solid var(--border-strong);
-  transition: color 150ms ease, border-color 150ms ease;
-}
-
-.timeline-card__role a:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-}
-
-.timeline-sep {
-  color: var(--border-strong);
-}
-
-.timeline-card__location {
-  color: var(--ink-tertiary);
-  font-size: 0.82rem;
-}
-
-.timeline-card__reflection {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 0.98rem;
-  color: var(--accent);
-  margin-bottom: 8px;
-  line-height: 1.5;
-}
-
-.timeline-card__summary {
-  max-width: 66ch;
-  font-size: 0.92rem;
-  line-height: 1.62;
-  color: var(--ink-secondary);
-  margin-bottom: 12px;
-}
 
 .tag-row {
   display: flex;
@@ -917,7 +760,7 @@
 }
 
 /* ===========================
-   Writing & Passions
+   Writing
    =========================== */
 
 .sub-heading {
@@ -988,32 +831,6 @@
 
 .essay-item__arrow {
   transition: transform 180ms var(--ease-editorial), color 180ms ease;
-}
-
-.passions-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin-bottom: 36px;
-}
-
-.passion-card {
-  padding-top: 16px;
-  border-top: 1px solid var(--border-strong);
-}
-
-.passion-card__title {
-  font-family: var(--font-serif);
-  font-size: 1.06rem;
-  font-weight: 600;
-  color: var(--ink-primary);
-  margin-bottom: 6px;
-}
-
-.passion-card__desc {
-  font-size: 0.89rem;
-  line-height: 1.62;
-  color: var(--ink-secondary);
 }
 
 .collab-box {
@@ -1273,7 +1090,6 @@
   }
 
   .project-grid,
-  .passions-grid,
   .skills-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -1371,13 +1187,6 @@
     padding: 48px 0 52px;
   }
 
-  .timeline-spine {
-    padding-left: 22px;
-  }
-
-  .timeline-node {
-    left: -22px;
-  }
 }
 
 /* ===========================
@@ -1661,5 +1470,46 @@
 
   .exp-item__meta {
     text-align: left;
+  }
+}
+
+/* Section links stay reachable on narrow screens */
+@media (max-width: 960px) {
+  .site-nav {
+    height: auto;
+  }
+
+  :root {
+    --nav-height: 104px;
+  }
+
+  .site-nav__inner {
+    min-height: 64px;
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .site-nav__center {
+    display: flex;
+    order: 3;
+    width: 100%;
+    gap: 1.25rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 0.5rem;
+  }
+}
+
+.project-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 960px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-nav__center {
+    scrollbar-width: none;
   }
 }

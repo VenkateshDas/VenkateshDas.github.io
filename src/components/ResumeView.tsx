@@ -100,9 +100,6 @@ export function ResumeView({ onBack }: ResumeViewProps) {
               <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
                 github.com/VenkateshDas
               </a>
-              <a href={profile.links.substack} target="_blank" rel="noopener noreferrer">
-                venkateshdas.substack.com
-              </a>
             </div>
           </div>
         </header>
