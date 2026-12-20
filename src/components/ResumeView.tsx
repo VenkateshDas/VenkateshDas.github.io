@@ -150,8 +150,14 @@ export function ResumeView({ onBack }: ResumeViewProps) {
                 <div>
                   <h3 className="resume-entry__title">{project.title}</h3>
                   <div className="resume-entry__sub">
-                    {project.subtitle ? `${project.subtitle} · ` : ''}
-                    <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                    {project.subtitle && <span>{project.subtitle}</span>}
+                    {project.subtitle && <span aria-hidden="true"> · </span>}
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ whiteSpace: 'nowrap' }}
+                    >
                       github.com/{project.repoLabel}
                     </a>
                   </div>

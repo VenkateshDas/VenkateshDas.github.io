@@ -292,7 +292,7 @@ export const profile: Profile = {
       location: 'Chennai, India',
       reflection: 'Building analytical and systems engineering fundamentals.',
       summary:
-        'Completed my undergraduate engineering degree (CGPA 2.2), building the quantitative and problem-solving base that later led me toward machine learning.',
+        'Completed my undergraduate engineering degree, building the quantitative and problem-solving base that later led me toward machine learning.',
       tags: ['Systems Thinking', 'Mathematics', 'Engineering Foundations'],
     },
     {
@@ -341,13 +341,13 @@ export const profile: Profile = {
       id: 'thesis',
       period: 'Jul – Dec 2023',
       chapter: 'Deepening Rigor & Mentorship',
-      badge: 'M.Sc. CGPA 1.9 · 15–20% drop uncovered',
+      badge: 'M.Sc. 1.9 (German scale) · 15–20% drop uncovered',
       role: "Master's Thesis in Legal AI",
       organization: 'Otto-von-Guericke University Magdeburg',
       location: 'Magdeburg, Germany',
       reflection: 'Questioning why models fail — and mentoring fellow students along the way.',
       summary:
-        'Uncovered hidden language artifacts causing 15–20% drops on COLIEE legal entailment, built data-augmentation mitigations and explainability tools, graduated with CGPA 1.9, and mentored peers.',
+        'Uncovered hidden language artifacts causing 15–20% drops on COLIEE legal entailment, built data-augmentation mitigations and explainability tools, graduated with 1.9 (German scale), and mentored peers.',
       tags: ['Legal NLP', 'Bias Mitigation', 'Explainability', 'Mentorship'],
     },
     {
