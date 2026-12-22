@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Portfolio preview</title>
+<meta name="claude:search" content="Preview of a forward deployed AI engineer's one-page portfolio. A career timeline, results drawn to scale, recommendations from colleagues, a switch that shows how misleading wording affects five language models, a working quote checker, open-source projects, essays and contact. White page with deep blue fields, precise sans-serif. Personal website, landing page, resume site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0e14);--ink:light-dark(#0b0d13,#f2f4f8);--mute:light-dark(#555c6b,#a4abba);--line:light-dark(#dfe2e9,#2a2f3b);--blue:light-dark(#1236c9,#8ea6ff);--field:light-dark(#1236c9,#1330a6);--soft:light-dark(#eef1fb,#171c2b);--bad:light-dark(#b92d0d,#ff8c6b);--pale:#c9d4ff;--edge:light-dark(#8b92a3,#747d92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;--gut:max(16px,calc((100vw - 1240px)/2),4vw)}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.blue :focus-visible{outline-color:#fff}nav a:focus-visible{outline-offset:-3px}
+h1,h2,h3{font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(39px,4.8vw,69px);line-height:1.03;letter-spacing:-.038em}
+h2{font-size:clamp(30px,3.4vw,49px);line-height:1.05;letter-spacing:-.036em}
+h3{font-size:24px;line-height:1.2;letter-spacing:-.02em}
+p{margin:0}.m{color:var(--mute)}
+section{padding:clamp(72px,9vw,136px) var(--gut)}
+.blue{background:var(--field);color:#fff}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);min-height:min(100svh,860px);padding:0}
+.say{padding:26px 44px 34px var(--gut);display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px}
+header img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+header b{display:block;font-weight:600;line-height:1.3}header span{color:var(--mute);font-size:15px;line-height:1.3;display:block}
+.mid{margin:auto 0;padding:44px 0}.mid p{color:var(--mute);max-width:40ch;font-size:18px;margin-top:22px}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border-radius:8px;text-decoration:none;font-weight:500;border:1px solid var(--edge);background:none}
+.btn:hover{border-color:currentColor}.btn.k{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.links{display:flex;gap:22px;font-size:15px;color:var(--mute)}.links a{padding:8px 0;text-decoration-color:var(--line)}.links a:hover{color:var(--ink)}
+.life{padding:32px var(--gut) 34px 44px;display:flex;flex-direction:column;justify-content:center}
+.life>p{font-size:15px;color:var(--pale);margin-bottom:16px}
+.axis,#rows button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:18px}
+.axis{font-size:14px;color:var(--pale);margin-top:22px}.axis div{grid-column:2;position:relative;height:26px}.axis span{position:absolute;transform:translateX(-50%)}.axis span:last-child{transform:translateX(-100%)}
+#rows{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff38}
+#rows button{width:100%;border:0;background:none;padding:0;align-items:center;height:clamp(54px,7.4svh,66px);border-bottom:1px solid #ffffff24;text-align:left;color:#fff}
+#rows b{display:block;font-weight:500;font-size:16px;line-height:1.25}#rows small{font-size:14px;line-height:1.25;color:var(--pale);display:block}
+#rows span{position:relative;height:18px;display:block}#rows i{position:absolute;top:0;bottom:0;border-radius:2px;background:#ffffff2e}#rows .f{background:#a9bbff;transform-origin:left;animation:draw .5s cubic-bezier(.5,0,.1,1) backwards}
+#rows button:hover .f{background:#d5ddff}#rows [aria-pressed=true] .f{background:#fff}#rows [aria-pressed=true] b{font-weight:600}
+@keyframes draw{from{transform:scaleX(0)}}
+#card{background:#fff;color:#0b0d13;border-radius:10px;padding:22px 24px;min-height:150px;margin-top:22px;display:flex;flex-direction:column;justify-content:center}
+#card b{font-size:22px;letter-spacing:-.02em;font-weight:600;color:#1236c9}#card p{line-height:1.45;margin-top:6px}
+/* bar */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 var(--gut);display:flex;gap:4px 24px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:14px 0 12px;font-size:15px;font-weight:500;color:var(--mute);border-bottom:2px solid transparent}nav a.on{color:var(--ink);border-color:var(--blue)}nav a:last-child{margin-left:auto;color:var(--blue)}
+/* results */
+.big{font-size:clamp(84px,13vw,196px);line-height:.86;letter-spacing:-.055em;font-weight:600;margin-left:-.03em}
+.r1{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-top:clamp(40px,5vw,72px)}.r1 h3{margin-bottom:8px}
+#ticks{display:flex;gap:clamp(1px,.32vw,4px);height:clamp(120px,16vw,220px);margin:36px 0 12px;border-bottom:1px solid var(--edge)}#ticks i{flex:1;background:var(--blue);transform-origin:bottom;transition:transform .6s cubic-bezier(.6,0,.2,1)}
+#ticks.go i:not(:nth-child(-n+2)){transform:scaleY(0)}
+.cap{font-size:15px;color:var(--mute)}
+.sub{margin-top:clamp(56px,7vw,96px)}
+.rows>*{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px clamp(32px,6vw,88px);padding:28px 0;border-top:1px solid var(--line);align-items:center}.rows>:last-child{border-bottom:1px solid var(--line)}.sub+.rows{margin-top:24px}
+.rows p{max-width:58ch}
+.n{font-size:clamp(44px,4.6vw,66px);line-height:1;letter-spacing:-.045em;font-weight:600;margin-bottom:12px}.rows .ev{padding:44px 0;row-gap:26px}.ev h3{margin-bottom:8px}
+#dots{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:clamp(3px,.6vw,8px)}#dots i{aspect-ratio:1;border-radius:50%;background:var(--blue)}#dots i.o{background:none;border:1.5px solid var(--edge)}
+.time span{font-size:15px;font-weight:500;display:block;margin-bottom:6px}.time i{display:block;height:30px;border-radius:2px;background:var(--edge);margin-bottom:18px}.time i.a{width:15%;background:var(--blue);margin-bottom:12px}
+.stack{margin-top:36px;color:var(--mute)}.stack b{color:var(--ink);font-weight:600}
+/* people */
+#people{background:var(--soft)}.say2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px clamp(32px,6vw,88px);margin-top:48px;align-items:start}
+.say2 figure:first-child blockquote{font-size:clamp(23px,2.5vw,36px);line-height:1.3;letter-spacing:-.022em;font-weight:500}figure{margin:0}figcaption{margin-top:20px;font-size:16px;color:var(--mute)}figcaption b{color:var(--ink);font-weight:600;display:block}
+/* thesis */
+.th{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:48px clamp(32px,6vw,88px);align-items:center}
+.th p{color:var(--pale);margin-top:20px;max-width:46ch}
+#sw{margin-top:32px;display:flex;align-items:center;gap:16px;border:0;background:none;color:#fff;padding:0;min-height:56px;font-size:20px;font-weight:500;text-align:left}
+#sw i{flex:none;width:92px;height:52px;border-radius:99px;background:#ffffff40;position:relative;transition:background .25s}#sw i::after{content:"";position:absolute;top:6px;left:6px;width:40px;height:40px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.5,0,.1,1)}
+#sw[aria-checked=true] i{background:#ffab8f}#sw[aria-checked=true] i::after{transform:translateX(40px)}
+#bars{position:relative;height:430px}.b{position:absolute;left:0;right:0;height:72px;transition:transform .9s cubic-bezier(.6,0,.1,1)}
+.b div{display:flex;justify-content:space-between;align-items:baseline;font-weight:500;font-size:17px}.b output{font-size:26px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.b span{display:block;height:24px;position:relative;margin-top:4px;background:#ffffff1f;border-radius:2px}.b u,.b i{position:absolute;inset:0 auto 0 0;border-radius:2px}.b u{border:1px solid #ffffff70}.b i{background:#fff;transition:width .9s cubic-bezier(.6,0,.1,1),background .5s}#bars.off .b i{background:#ffab8f}
+#say{font-size:18px;color:#fff!important;min-height:56px;margin-top:14px!important;max-width:none!important}.small{font-size:15px}.th .small a{color:#fff}
+/* open source */
+.q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(32px,6vw,88px);margin-top:56px;padding-top:28px;border-top:1px solid var(--ink)}
+.q h3{font-size:clamp(26px,2.5vw,36px);letter-spacing:-.03em}.q .m{margin:12px 0 22px;max-width:48ch}
+blockquote{margin:0;font-size:clamp(20px,1.9vw,27px);line-height:1.45;letter-spacing:-.012em}blockquote mark{background:var(--field);color:#fff;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 3px}
+.who{margin-top:16px;font-size:15px;color:var(--mute)}
+label{font-size:15px;font-weight:500;display:block;margin-bottom:6px}
+textarea{width:100%;border:1px solid var(--mute);border-radius:8px;background:var(--bg);padding:12px 14px;resize:vertical;min-height:84px;line-height:1.4;display:block}
+.ver{display:flex;gap:10px;align-items:center;margin:14px 0;font-weight:600;font-size:19px;color:var(--blue);min-height:30px}.ver.n{color:var(--bad)}.ver svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.apps h3{margin-bottom:8px}.apps{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px 32px;margin-top:clamp(64px,8vw,104px)}
+.shot{background:var(--soft);border-radius:12px;height:clamp(300px,36vw,480px);overflow:hidden;margin-bottom:20px;position:relative}
+.shot.p img{position:absolute;left:6%;top:50%;translate:0 -50%;width:150%;max-width:none;height:auto;border-radius:12px;box-shadow:0 18px 50px #0b153e2e}
+.shot.s img{position:absolute;width:min(42%,210px);height:auto;border-radius:16px;box-shadow:0 14px 36px #0b153e2e}.shot.s img:first-child{left:6%;top:9%}.shot.s img:last-child{right:6%;top:18%}
+/* writing */
+#writing{padding-top:0}#writing>.m{max-width:52ch;margin:14px 0 40px;font-size:18px}.es{display:block;text-decoration:none;border-top:1px solid var(--line);padding:30px 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 28px;gap:10px 40px;align-items:center}.es:last-child{border-bottom:1px solid var(--line)}
+.es b{font-size:clamp(25px,2.9vw,42px);line-height:1.1;letter-spacing:-.033em;font-weight:600}.es:hover b{color:var(--blue)}.es svg{width:28px;stroke:currentColor;fill:none;stroke-width:1.8;transition:transform .2s}.es:hover svg{transform:translate(4px,-4px)}
+#contact{padding-block:clamp(72px,9vw,128px) 36px}#contact .mail{display:inline-block;font-size:clamp(20px,3.3vw,46px);letter-spacing:-.03em;font-weight:500;margin:34px 0 26px;overflow-wrap:anywhere}
+#contact .btn{border-color:#ffffff80}#contact .btn:first-child{background:#fff;color:#1236c9;border-color:#fff}footer{margin-top:72px;font-size:15px;color:var(--pale)}
+@media(max-width:920px){.hero,.r1,.th,.q,.es,.rows>*,.say2{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.say{padding:20px var(--gut) 24px}.mid{padding:40px 0 28px}.life{padding:30px var(--gut)}.es svg{display:none}}
+@media(max-width:700px){.apps{grid-template-columns:minmax(0,1fr)}.life{display:flex}#card{order:-1;margin:0 0 22px;min-height:172px}.life>p{order:-2}#rows button,.axis{grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr);gap:12px}.shot{height:340px}.shot.p{height:230px}.shot.p img{width:200%}nav{gap:clamp(6px,2.4vw,24px)}nav a{font-size:14px}}
+@media(max-width:360px){nav a:nth-child(4){display:none}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style><noscript><style>#rows,.axis,.life>p,#ticks,#ticks+.cap,#dots,#sw,#bars,#say,label,#qt,#ver,#fake,#real,#copy{display:none!important}</style></noscript></head><body><main>
+<section class="hero">
+<div class="say"><header><img src="portrait.jpg" alt="Venkatesh Murugadas"><div><b>Venkatesh Murugadas</b><span>Forward deployed AI engineer at Hypatos, Berlin</span></div></header>
+<div class="mid"><h1>I build AI agents that hold up in production.</h1><p>I take AI from a customer’s problem to a running system, with testing and human review along the way.</p>
+<div class="go"><a class="btn k" href="#work">See my work</a><a class="btn" href="#contact">Contact me</a></div></div>
+<p class="links"><a href="https://github.com/VenkateshDas">GitHub</a><a href="https://www.linkedin.com/in/venkatesh-murugadas/">LinkedIn</a><a href="https://venkateshdas.github.io/#resume">Resume</a></p></div>
+<div class="life blue"><p>My career so far. Pick a row for the story.</p><div class="axis" aria-hidden="true"><div id="ax"></div></div><ol id="rows"></ol>
+<div id="card"><b>Hypatos, 2024 to now</b><p>I work directly with finance teams, and build the platform that connects AI agents to company systems.</p></div></div>
+</section>
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#research">Research</a><a href="#projects">Open source</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>
+<section id="work"><h2>Results from three teams</h2>
+<div class="r1"><div class="big">−98%</div><div><h3>Document OCR cost, Hypatos</h3><p class="m">I compared accuracy and price, then led the move from Google OCR to language models. Accuracy held. Automatic checks look for invented text and retry.</p></div></div>
+<div id="ticks" role="img" aria-label="Cost fell from 100 to 2"></div><p class="cap">Each bar is 1% of the old cost. Two are left.</p>
+<h3 class="sub">Also built at Hypatos</h3><div class="rows">
+<div><h3>Hypatos Validate</h3><p class="m">Checks suppliers by tax number, bank details, web search and duplicates, and leaves unclear cases to a person. I took it from first idea to production.</p></div>
+<div><h3>Connectors for Composer</h3><p class="m">Agents act inside a company’s own systems, while each customer’s data stays separate. Built with MCP, OAuth 2.1 and strict tenant isolation.</p></div>
+<div><h3>Agent Optimization Framework</h3><p class="m">A method I wrote for testing and improving agents that work in many steps.</p></div></div>
+<h3 class="sub">Before Hypatos</h3><div class="rows">
+<div class="ev"><div><div class="n">&gt;95%</div><h3>AI outputs accepted by customers, Twain</h3><p class="m">I joined as the first employee and built the language model pipelines, training data and tests.</p></div><div id="dots" role="img" aria-label="100 dots, more than 95 filled"></div></div>
+<div class="ev"><div><div class="n">−85%</div><h3>Model response time, Insaas.ai</h3><p class="m">I compressed the production models with quantization and ONNX, so they ran faster on standard CPUs.</p></div><div class="time" role="img" aria-label="Time per request: after takes 15% of the time it took before"><span>Before</span><i></i><span>After</span><i class="a"></i><p class="cap">Time per request, drawn to scale.</p></div></div></div>
+<p class="stack"><b>I work with</b> Python, TypeScript, FastAPI, LLM agents and MCP, RAG, Temporal, PostgreSQL, Kubernetes, Azure and GCP.</p>
+</section>
+<section id="people"><h2>What it’s like to work with me</h2><div class="say2">
+<figure><blockquote>“We collaborated on numerous tasks and he was always very communicative and efficient. The datasets he sent to me were well organised and easy to navigate, even for me as a non-technical team member.”</blockquote><figcaption><b>Madeleine Ralph</b>Colleague at Twain</figcaption></figure>
+<figure><blockquote>“Because of his systematic way of working and his results, I have recommended him to several other students as a mentor.”</blockquote><figcaption><b>Sabine Wehnert</b>Master’s thesis advisor, postdoc in legal AI</figcaption></figure></div></section>
+<section id="research" class="blue"><div class="th"><div><h2>When the wording misleads, BERT gets 8% right.</h2><p>For my master’s thesis I built a small legal test. In about half the questions, familiar wording points to the right answer. In the rest, to the wrong one.</p>
+<button id="sw" role="switch" aria-checked="false"><i></i><span>Mislead the models</span></button>
+<p>It is why I build tests that try to fool a system before customers rely on it.</p></div>
+<div><div id="bars"></div><p id="say" role="status"></p><p class="small">COLIEE 2022, average of three training runs. 42 test questions: 20 helpful, 22 misleading. The misleading ones are edited training examples. <a href="https://github.com/VenkateshDas/nli_artefacts_detection/blob/main/Thesis.pdf">Read the thesis</a> or <a href="https://github.com/VenkateshDas/nli_artefacts_detection">see the code</a>.</p></div></div></section>
+<section id="projects"><h2>Open source</h2>
+<div class="q"><div><h3><a href="https://github.com/VenkateshDas/multimodal_agentic_rag">DocuAssist</a> checks its own quotes</h3><p class="m">It answers questions about PDFs. After each answer, code looks for the quoted passage in the source text and marks it verified or not. It catches invented quotes, not wrong conclusions.</p>
+<label for="qt">Try the same kind of check</label><textarea id="qt" rows="2" spellcheck="false"></textarea><div class="ver" id="ver" role="status"></div>
+<div class="go" style="margin-top:0"><button class="btn" id="fake">Try an altered quote</button><button class="btn" id="real">Try a real quote</button></div></div>
+<div><blockquote id="src">His work consistently demonstrated a deep understanding of real-world application requirements — solving technical problems in ways that directly benefit business objectives.</blockquote><p class="who">The source: Dara Dehghan, Principal Data Scientist, who managed me at Insaas.ai.</p></div></div>
+<div class="rows" style="margin-top:56px"><div><h3><a href="https://github.com/VenkateshDas/deep-research-agent">Deep Research Agent</a></h3><p class="m">Several agents search the web at once and combine what they find. Twenty test questions check how many agents it sends to each.</p></div></div>
+<div class="apps"><div><div class="shot p"><img src="pulse-cards.webp" width="2240" height="722" alt="Five Pulse cards: processor and graphics, memory, disk, heat and network" loading="lazy"></div><h3><a href="https://github.com/VenkateshDas/pulse">Pulse</a></h3><p class="m">A Mac menu bar app for processor, memory, disk, network and battery. It used about 0.1% of the processor in my test on an M2. In beta, shown with sample data.</p></div>
+<div><div class="shot s"><img src="sparkbox-source.webp" width="540" height="1127" alt="Sparkbox note with a summary of a saved article" loading="lazy"><img src="sparkbox-spark.webp" width="540" height="1127" alt="Sparkbox recall card asking a question" loading="lazy"></div><h3><a href="https://github.com/VenkateshDas/sparkbox">Sparkbox</a></h3><p class="m">An Android app that turns saved links and voice notes into linked notes, then quizzes you on them.</p></div></div></section>
+<section id="writing"><h2>Writing</h2><p class="m">When an agent fails, I look at what surrounds the model before I change the model.</p>
+<a class="es" href="https://venkateshdas.github.io/BeCurious/Technology/The-Harness-Is-the-Product"><b>The Harness Is the Product</b><span class="m">Why a bigger model rarely fixes an agent, and what does.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></a>
+<a class="es" href="https://venkateshdas.github.io/BeCurious/Writing--and--Thinking/The-Anatomy-of-a-Good-Question"><b>The Anatomy of a Good Question</b><span class="m">Five steps from a vague curiosity to a question worth answering.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></a></section>
+<section id="contact" class="blue"><h2>What are you trying to make work?</h2><p style="margin-top:18px;max-width:52ch;font-size:18px">I’m open to advisory work, architecture reviews and selected collaborations. A few lines about the problem is enough.</p><a class="mail" href="mailto:venkatesh.murugadass@outlook.com">venkatesh.murugadass@outlook.com</a>
+<div class="go" style="margin-top:0"><button class="btn" id="copy" aria-live="polite">Copy email</button><a class="btn" href="https://www.linkedin.com/in/venkatesh-murugadas/">LinkedIn</a><a class="btn" href="https://github.com/VenkateshDas">GitHub</a><a class="btn" href="https://venkateshdas.github.io/#resume">Resume</a></div><footer>Berlin, Germany. English (C1), German (A2), Tamil (C2).</footer></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,A=2013,Z=2027;
+/* career, newest first: name, role, start, end, dates, story */
+const L=[['Hypatos','Forward deployed AI',2024.25,Z,'2024 to now',$('card').querySelector('p').textContent],
+['Legal AI thesis','Research',2023.5,2024,'Jul to Dec 2023','I tested whether five language models reason about law or follow familiar wording. Four of them got fewer than half right when the wording misled them.'],
+['Twain','First employee',2021.92,2023.58,'2021 to 2023','I took early language model prototypes to a product customers used, and owned the pipelines, training data and tests.'],
+['Insaas.ai','Working student',2021.25,2022,'Apr to Dec 2021','I made language models fast enough to run on standard CPUs in production.'],
+['Magdeburg','Master’s degree',2018.75,2024,'2018 to 2023','Digital Engineering. I also built a knowledge graph for open energy research and tutored graduate courses.'],
+['Anna University','Bachelor’s degree',2013.25,2017.33,'2013 to 2017','Electrical and electronics engineering, in Chennai.']];
+const pc=y=>(y-A)/(Z-A)*100;
+$('ax').innerHTML=[2014,2018,2022,Z].map(y=>`<span style="left:${pc(y)}%">${y===Z?'Now':y}</span>`).join('');
+$('rows').innerHTML=L.map((r,i)=>`<li><button data-i="${i}" aria-pressed="${!i}"><div><b>${r[0]}</b><small>${r[1]}</small></div><span>${['g','f'].map(c=>`<i class="${c}" style="left:${pc(r[2])}%;width:${pc(r[3])-pc(r[2])}%;animation-delay:${(5-i)*150}ms"></i>`).join('')}</span></button></li>`).join('');
+const rows=[...$('rows').querySelectorAll('button')];
+$('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('card').ariaLive='polite';rows.forEach(x=>x.setAttribute('aria-pressed',x===b));const r=L[b.dataset.i];$('card').innerHTML=`<b>${r[0]}, ${r[4]}</b><p>${r[5]}</p>`};
+/* results */
+$('ticks').innerHTML=Array.from({length:100},(_,i)=>`<i style="transition-delay:${(100-i)*9}ms"></i>`).join('');
+$('dots').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i>95?'o':''}"></i>`).join('');
+/* thesis tables 6.11 to 6.15, 2022, no feature: wording points to the right answer, to the wrong answer */
+const M=[['BERT',61.7,7.6],['RoBERTa',61.7,39.4],['LegalBERT',68.3,22.7],['ELECTRA',70,42.4],['DeBERTa V3',70,59.1]];let bad=false,ct=0;
+$('bars').innerHTML=M.map(m=>`<div class="b"><div>${m[0]}<output aria-live="off">${m[1]}%</output></div><span><u style="width:${m[1]}%"></u><i></i></span></div>`).join('');const B=[...$('bars').children];
+const flip=v=>{bad=v;$('sw').setAttribute('aria-checked',v);$('bars').classList.toggle('off',v);const c=v?2:1,ord=M.map((m,i)=>i).sort((a,b)=>M[b][c]-M[a][c]||M[b][2]-M[a][2]);
+ cancelAnimationFrame(ct);const from=B.map(b=>parseFloat(b.querySelector('output').value)),t0=performance.now();
+ const f=n=>{const t=still?1:Math.min(1,Math.max(0,(n-t0)/900));B.forEach((b,i)=>b.querySelector('output').value=(from[i]+(M[i][c]-from[i])*(1-(1-t)**3)).toFixed(1)+'%');if(t<1)ct=requestAnimationFrame(f)};ct=requestAnimationFrame(f);
+ B.forEach((b,i)=>{b.style.transform=`translateY(${ord.indexOf(i)*86}px)`;b.querySelector('i').style.width=M[i][c]+'%'});
+ $('say').textContent=v?'Correct answers when the wording misleads. DeBERTa V3 holds up best.':'Correct answers when the wording helps.'};
+$('sw').onclick=()=>flip(!bad);flip(false);
+/* quote check: the words must appear in the source exactly */
+const src=$('src').textContent,good='a deep understanding of real-world application requirements';
+const check=()=>{const q=$('qt').value.trim().replace(/^["“”‘’']+|["“”‘’']+$/g,'').replace(/\s+/g,' '),n=q.length<8?-1:src.toLowerCase().indexOf(q.toLowerCase()),k=n<0||/\w/.test(src.charAt(n-1))||/\w/.test(src.charAt(n+q.length))?-1:n,s=$('src'),v=$('ver');
+ if(k<0)s.textContent=src;else{const m=document.createElement('mark');m.textContent=src.slice(k,k+q.length);s.replaceChildren(src.slice(0,k),m,src.slice(k+q.length))}
+ v.className='ver'+(k<0?' n':'');v.innerHTML=(k<0?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 7"/></svg>')+`<span>${q.length<8?'Enter at least 8 characters.':k<0?'No exact match in the source.':'Found in the source.'}</span>`};
+$('qt').value=good;$('qt').oninput=check;$('fake').onclick=()=>{$('qt').value=good.replace('deep','perfect');check()};$('real').onclick=()=>{$('qt').value='solving technical problems in ways that directly benefit business objectives';check()};check();
+const cp=$('copy');cp.onclick=()=>navigator.clipboard.writeText('venkatesh.murugadass@outlook.com').then(()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy email',1800)},()=>{getSelection().selectAllChildren(document.querySelector('.mail'));cp.textContent='Address selected';setTimeout(()=>cp.textContent='Copy email',4000)});
+/* play once when seen */
+const once=(e,f,th)=>{const o=new IntersectionObserver(x=>{if(x[0].isIntersecting){o.disconnect();f()}},{threshold:th});o.observe(e)};
+once($('ticks'),()=>setTimeout(()=>$('ticks').classList.add('go'),still?0:500),.7);
+const nv=[...document.querySelectorAll('nav a')],spy=new IntersectionObserver(x=>x.forEach(e=>{if(e.isIntersecting)nv.forEach(a=>{const o=a.hash==='#'+e.target.id;a.classList.toggle('on',o);a.ariaCurrent=o?'true':null})}),{rootMargin:'-45% 0px -50% 0px'});document.querySelectorAll('main section').forEach(s=>spy.observe(s));
+}
+</script></body></html>

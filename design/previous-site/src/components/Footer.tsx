@@ -21,7 +21,7 @@ export function Footer({ onOpenResume }: FooterProps) {
             GitHub
           </a>
           <button type="button" onClick={onOpenResume}>
-            ATS Resume (PDF)
+            Resume (PDF)
           </button>
         </div>
       </div>

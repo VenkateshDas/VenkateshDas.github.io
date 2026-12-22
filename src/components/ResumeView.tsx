@@ -1,15 +1,13 @@
 import { useState } from 'react';
-import { ArrowLeft, Printer } from 'lucide-react';
+import { ArrowLeft, Download, Printer } from 'lucide-react';
 import { profile } from '../data/profile';
 
-interface ResumeViewProps {
-  onBack: () => void;
-}
-
-export function ResumeView({ onBack }: ResumeViewProps) {
+export function ResumeView() {
   const [includePrivate, setIncludePrivate] = useState(false);
   const [customPhone, setCustomPhone] = useState('');
   const [customAddress, setCustomAddress] = useState('');
+
+  const thesis = profile.projects.find((p) => p.id === 'master-thesis-nli');
 
   const handlePrint = () => {
     const previousTitle = document.title;
@@ -30,10 +28,10 @@ export function ResumeView({ onBack }: ResumeViewProps) {
     <div className="resume-shell">
       <div className="resume-toolbar no-print">
         <div className="resume-toolbar__left">
-          <button type="button" className="resume-toolbar__back" onClick={onBack}>
+          <a className="resume-toolbar__back" href="#">
             <ArrowLeft size={15} aria-hidden="true" />
-            Back to Portfolio
-          </button>
+            Back to portfolio
+          </a>
 
           <label className="privacy-toggle">
             <input
@@ -45,10 +43,17 @@ export function ResumeView({ onBack }: ResumeViewProps) {
           </label>
         </div>
 
-        <button type="button" className="btn btn--primary" onClick={handlePrint}>
-          <Printer size={15} aria-hidden="true" />
-          Download / Print PDF
-        </button>
+        {includePrivate ? (
+          <button type="button" className="btn k" onClick={handlePrint}>
+            <Printer size={15} aria-hidden="true" />
+            Print with my details
+          </button>
+        ) : (
+          <a className="btn k" href="/Venkatesh-Murugadas-Resume.pdf" download>
+            <Download size={15} aria-hidden="true" />
+            Download PDF
+          </a>
+        )}
       </div>
 
       {includePrivate && (
@@ -70,15 +75,10 @@ export function ResumeView({ onBack }: ResumeViewProps) {
         </div>
       )}
 
-      <p className="resume-toolbar__hint no-print">
-        Single-column ATS-ready layout generated from <code>src/data/profile.ts</code>. Choose
-        “Save as PDF” in the print dialog and disable browser headers/footers.
-      </p>
-
       <article className="resume-sheet" aria-label={`${profile.name} Resume`}>
         <header className="resume-header">
           <h1 className="resume-header__name">{profile.name}</h1>
-          <div className="resume-header__role">{profile.headline}</div>
+          <div className="resume-header__role">Forward Deployed AI Engineer</div>
           <div className="resume-header__rows">
             <div className="resume-header__line">
               <span>
@@ -92,14 +92,13 @@ export function ResumeView({ onBack }: ResumeViewProps) {
                 </a>
               )}
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            </div>
-            <div className="resume-header__line">
               <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
                 linkedin.com/in/venkatesh-murugadas
               </a>
               <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
                 github.com/VenkateshDas
               </a>
+              <a href="https://venkateshdas.github.io">venkateshdas.github.io</a>
             </div>
           </div>
         </header>
@@ -114,24 +113,24 @@ export function ResumeView({ onBack }: ResumeViewProps) {
           {profile.experience.map((item) => (
             <div key={item.id} className="resume-entry">
               <div className="resume-entry__head">
-                <div>
+                <div className="resume-entry__line">
                   <h3 className="resume-entry__title">
-                    {item.role} — {item.company}
+                    {item.role}, {item.company}
                   </h3>
                   <div className="resume-entry__sub">
+                    {item.employmentNote ? `${item.employmentNote} · ` : ''}
                     {item.location}
-                    {item.employmentNote ? ` · ${item.employmentNote}` : ''}
                   </div>
                 </div>
                 <span className="resume-entry__date">{item.period}</span>
               </div>
 
-              {item.summary && <p className="resume-entry__summary">{item.summary}</p>}
-
               {item.highlights.length > 0 && (
                 <ul className="resume-bullets">
                   {item.highlights.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
+                    <li key={bullet.lead}>
+                      <strong>{bullet.lead}:</strong> {bullet.detail}
+                    </li>
                   ))}
                 </ul>
               )}
@@ -140,35 +139,19 @@ export function ResumeView({ onBack }: ResumeViewProps) {
         </section>
 
         <section className="resume-section">
-          <h2 className="resume-section__title">Research &amp; Projects</h2>
-          {profile.projects.map((project) => (
-            <div key={project.id} className="resume-entry">
-              <div className="resume-entry__head">
-                <div>
-                  <h3 className="resume-entry__title">{project.title}</h3>
-                  <div className="resume-entry__sub">
-                    {project.subtitle && <span>{project.subtitle}</span>}
-                    {project.subtitle && <span aria-hidden="true"> · </span>}
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ whiteSpace: 'nowrap' }}
-                    >
-                      github.com/{project.repoLabel}
-                    </a>
-                  </div>
-                </div>
-                <span className="resume-entry__date">{project.period}</span>
-              </div>
-
-              <ul className="resume-bullets">
-                {project.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <h2 className="resume-section__title">Open-source projects</h2>
+          <ul className="resume-bullets resume-bullets--plain">
+            {profile.projects
+              .filter((project) => project !== thesis)
+              .map((project) => (
+                <li key={project.id}>
+                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                    <strong>{project.title.split(':')[0]}:</strong>
+                  </a>{' '}
+                  {project.bullets[0]}
+                </li>
+              ))}
+          </ul>
         </section>
 
         <section className="resume-section">
@@ -176,38 +159,44 @@ export function ResumeView({ onBack }: ResumeViewProps) {
           {profile.education.map((edu) => (
             <div key={edu.degree} className="resume-entry">
               <div className="resume-entry__head">
-                <div>
+                <div className="resume-entry__line">
                   <h3 className="resume-entry__title">{edu.degree}</h3>
                   <div className="resume-entry__sub">
-                    {edu.institution}, {edu.location}
+                    {edu.institution}
+                    {edu.institution.includes(edu.location.split(',')[0]) ? '' : `, ${edu.location}`}
                     {edu.grade ? ` · ${edu.grade}` : ''}
                   </div>
                 </div>
                 <span className="resume-entry__date">{edu.period}</span>
               </div>
+              {edu.degree.startsWith('M.Sc.') && thesis && (
+                <ul className="resume-bullets">
+                  <li>
+                    <strong>
+                      <a href={thesis.repoUrl} target="_blank" rel="noopener noreferrer">
+                        Thesis on language models and legal reasoning:
+                      </a>
+                    </strong>{' '}
+                    {thesis.bullets.join(' ')}
+                  </li>
+                </ul>
+              )}
             </div>
           ))}
         </section>
 
         <section className="resume-section">
-          <h2 className="resume-section__title">Technical Skills</h2>
+          <h2 className="resume-section__title">Skills and languages</h2>
           <div className="resume-skills">
             {profile.skills.map((group) => (
               <div key={group.category} className="resume-skills__row">
                 <strong>{group.category}:</strong> {group.items.join(', ')}
               </div>
             ))}
-          </div>
-        </section>
-
-        <section className="resume-section">
-          <h2 className="resume-section__title">Languages</h2>
-          <div className="resume-inline-list">
-            {profile.languages.map((lang) => (
-              <span key={lang.name}>
-                <strong>{lang.name}</strong> ({lang.level})
-              </span>
-            ))}
+            <div className="resume-skills__row">
+              <strong>Languages:</strong>{' '}
+              {profile.languages.map((lang) => `${lang.name} (${lang.level})`).join(', ')}
+            </div>
           </div>
         </section>
       </article>

@@ -1,6 +1,6 @@
 # Venkatesh Murugadas — Portfolio & ATS-Ready Resume
 
-Editorial, research-minimal portfolio website and single-column ATS-ready PDF resume powered by a single typed data file (`src/data/profile.ts`).
+One-page portfolio and a one-page A4 resume. React, plain CSS, no animation library.
 
 ## Local Preview
 
@@ -14,27 +14,20 @@ Open the local URL printed by Vite (e.g. `http://localhost:5173`).
 - **Portfolio view:** `/`
 - **Direct Resume / PDF view:** `/#resume`
 
-## Updating Content (Including Hypatos)
+## Updating content
 
-All text, metrics, experience, projects, writing links, education, skills, and endorsements live in **one file**:
+- **Portfolio page:** text, charts and links are in `src/components/Portfolio.tsx`. Email, profile links and languages come from `src/data/profile.ts`.
+- **Resume:** everything is in `src/data/profile.ts`.
 
+After changing the resume, refresh the PDF that visitors download:
+
+```bash
+npm run resume:pdf
 ```
-src/data/profile.ts
-```
 
-To add your **Hypatos** accomplishments later, open `src/data/profile.ts`, find the `id: 'hypatos'` block under `experience`, and fill in the `highlights` array. Both the web portfolio and the downloadable PDF resume update automatically.
+It needs Brave, or another Chromium browser through `BROWSER=/path/to/chrome`. It stops without saving if the resume no longer fits one page.
 
-## Exporting the ATS-Ready PDF Resume
-
-1. Click **Resume · PDF** in the top navigation bar (or visit `/#resume`).
-2. Toggle **Include phone & street address** on if you are sending the PDF directly to a recruiter/application (kept off by default for privacy).
-3. Click **Download / Print PDF**.
-4. In the browser print dialog:
-   - Destination: **Save as PDF**
-   - Paper size: **A4**
-   - Uncheck **Headers and footers**
-
-All navigation bars and controls are automatically stripped by `@media print`.
+To print a copy with your phone and address, tick the box on `/#resume` and use the browser's print dialog.
 
 ## Production Build & Deployment
 
