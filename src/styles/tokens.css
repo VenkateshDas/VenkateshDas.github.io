@@ -175,8 +175,8 @@ button {
 }
 
 .btn.k:hover {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--field);
+  border-color: var(--field);
   color: #ffffff;
 }
 
